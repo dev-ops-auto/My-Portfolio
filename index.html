@@ -1,742 +1,272 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Pawan Kumar | SME Cybersecurity</title>
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet"/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Pawan Kumar - Cybersecurity SME portfolio" />
+<meta name="theme-color" content="#00f5ff" />
+<title>PK // CyberSec</title>
 <style>
-:root{
-  --bg:#050d14;--bg2:#071828;--panel:#081c2a;--border:#0ff3;
-  --accent:#00ffe1;--accent2:#ff3e6c;--accent3:#ffd700;
-  --text:#c5e8f0;--dim:#4a7a8a;
-  --glow:0 0 24px #00ffe188;--red-glow:0 0 18px #ff3e6c88;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;overflow-x:hidden;cursor:none}
-#cursor{position:fixed;width:16px;height:16px;border:2px solid var(--accent);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .15s,height .15s,background .15s;mix-blend-mode:screen}
-#cursor-trail{position:fixed;width:6px;height:6px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);opacity:.5}
-#matrixCanvas{position:fixed;top:0;left:0;width:100%;height:100%;opacity:.05;pointer-events:none;z-index:0}
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(180deg,#050d14ee,transparent);border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.5rem;max-width:1400px;margin:0 auto;flex-wrap:wrap;gap:.4rem}
-.nav-logo{font-family:'Orbitron',monospace;font-size:1rem;color:var(--accent);text-shadow:var(--glow);letter-spacing:.15em}
-.nav-links{display:flex;gap:.15rem;flex-wrap:wrap}
-.nav-links a{padding:.3rem .75rem;border:1px solid transparent;border-radius:4px;color:var(--dim);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all .2s;font-family:'Share Tech Mono',monospace}
-.nav-links a:hover,.nav-links a.active{color:var(--accent);border-color:var(--accent);text-shadow:var(--glow);background:#00ffe108}
-.nav-clock{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--accent3);text-align:right}
-.nav-clock span{display:block;line-height:1.5}
-section{min-height:100vh;position:relative;z-index:1;padding:5rem 1.5rem 3rem}
-.section-inner{max-width:1200px;margin:0 auto}
-#hero{display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;padding-top:6rem}
-.hero-badge{font-family:'Share Tech Mono',monospace;font-size:.68rem;letter-spacing:.28em;color:var(--accent2);border:1px solid var(--accent2);padding:.22rem .9rem;border-radius:20px;margin-bottom:1.4rem;animation:fadeUp .8s .2s both}
-.hero-name{font-family:'Orbitron',monospace;font-size:clamp(2rem,6vw,5rem);font-weight:900;line-height:1.05;color:#fff;text-shadow:0 0 40px #00ffe155;margin-bottom:.4rem;animation:fadeUp .8s .3s both}
-.hero-name span{color:var(--accent)}
-.hero-title{font-size:clamp(.9rem,2.5vw,1.4rem);color:var(--accent3);letter-spacing:.25em;font-weight:600;margin-bottom:.7rem;animation:fadeUp .8s .4s both}
-.hero-sub{font-size:.88rem;color:var(--dim);max-width:500px;line-height:1.7;margin-bottom:1.8rem;animation:fadeUp .8s .5s both}
-.hero-stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.2rem;animation:fadeUp .8s .6s both}
-.h-stat{text-align:center}
-.h-stat-num{font-family:'Orbitron',monospace;font-size:2rem;font-weight:900;color:var(--accent);text-shadow:var(--glow)}
-.h-stat-label{font-size:.62rem;letter-spacing:.13em;color:var(--dim);text-transform:uppercase}
-.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .8s .7s both}
-.btn-primary{padding:.65rem 1.8rem;background:var(--accent);color:#000;font-family:'Orbitron',monospace;font-size:.72rem;letter-spacing:.1em;border:none;border-radius:4px;cursor:pointer;font-weight:700;text-decoration:none;transition:all .2s;box-shadow:var(--glow)}
-.btn-primary:hover{background:#fff;transform:translateY(-2px)}
-.btn-outline{padding:.65rem 1.8rem;background:transparent;color:var(--accent);font-family:'Orbitron',monospace;font-size:.72rem;letter-spacing:.1em;border:1px solid var(--accent);border-radius:4px;cursor:pointer;text-decoration:none;transition:all .2s}
-.btn-outline:hover{background:#00ffe110;transform:translateY(-2px)}
-.scanline{position:absolute;inset:0;background:linear-gradient(transparent 50%,#00000005 50%);background-size:100% 4px;pointer-events:none}
-.sec-title{font-family:'Orbitron',monospace;font-size:clamp(1.2rem,3vw,1.9rem);color:var(--accent);text-shadow:var(--glow);letter-spacing:.2em;margin-bottom:.35rem}
-.sec-sub{font-size:.72rem;letter-spacing:.18em;color:var(--dim);margin-bottom:2rem;text-transform:uppercase;font-family:'Share Tech Mono',monospace}
-.sec-divider{height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin-bottom:2.2rem}
-#about{background:linear-gradient(180deg,var(--bg),var(--bg2))}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
-@media(max-width:768px){.about-grid,.tools-grid,.contact-grid{grid-template-columns:1fr}}
-.about-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1.6rem;position:relative;overflow:hidden;margin-bottom:1.2rem}
-.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
-.about-card h3{font-family:'Orbitron',monospace;font-size:.82rem;color:var(--accent);letter-spacing:.13em;margin-bottom:.9rem}
-.contact-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.7rem;font-size:.85rem}
-.contact-row .ico{width:30px;height:30px;background:#00ffe115;border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
-.contact-row a{color:var(--accent);text-decoration:none}
-.contact-row a:hover{text-decoration:underline}
-.skill-tag{display:inline-block;padding:.18rem .65rem;background:#00ffe110;border:1px solid #00ffe133;border-radius:20px;font-size:.7rem;letter-spacing:.06em;color:var(--accent);margin:.18rem;font-family:'Share Tech Mono',monospace}
-.lang-bar{margin-bottom:.75rem}
-.lang-name{font-size:.8rem;margin-bottom:.3rem;display:flex;justify-content:space-between}
-.lang-track{height:4px;background:#ffffff0a;border-radius:2px;overflow:hidden}
-.lang-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-#experience{background:var(--bg)}
-.timeline{position:relative;padding-left:1.8rem}
-.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2),var(--accent3))}
-.tl-item{position:relative;margin-bottom:2.2rem}
-.tl-dot{position:absolute;left:-2.2rem;top:.3rem;width:13px;height:13px;background:var(--accent);border-radius:50%;box-shadow:var(--glow)}
-.tl-period{font-family:'Share Tech Mono',monospace;font-size:.68rem;color:var(--accent3);letter-spacing:.1em;margin-bottom:.25rem}
-.tl-role{font-family:'Orbitron',monospace;font-size:.95rem;color:#fff;margin-bottom:.1rem}
-.tl-company{font-size:.78rem;color:var(--dim);letter-spacing:.1em;margin-bottom:.7rem}
-.tl-bullets{list-style:none}
-.tl-bullets li{font-size:.83rem;color:var(--text);line-height:1.6;margin-bottom:.35rem;padding-left:.9rem;position:relative}
-.tl-bullets li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
-#skills{background:var(--bg2)}
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem}
-.skill-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1.3rem;transition:all .3s;position:relative;overflow:hidden}
-.skill-card:hover{border-color:var(--accent);box-shadow:var(--glow);transform:translateY(-3px)}
-.sk-icon{font-size:1.6rem;margin-bottom:.6rem}
-.sk-name{font-family:'Orbitron',monospace;font-size:.76rem;color:var(--accent);letter-spacing:.1em;margin-bottom:.45rem}
-.sk-bar-track{height:3px;background:#ffffff0a;border-radius:2px;margin-bottom:.25rem}
-.sk-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),#00b894);transition:width 1.2s cubic-bezier(.16,1,.3,1)}
-.sk-tags{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.25rem}
-.sk-mini{font-size:.62rem;padding:.1rem .45rem;background:#00ffe108;border:1px solid #00ffe122;border-radius:12px;color:var(--dim);font-family:'Share Tech Mono',monospace}
-#certs{background:var(--bg)}
-.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem}
-.cert-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;display:flex;align-items:center;gap:.8rem;transition:all .25s;cursor:default}
-.cert-card:hover{border-color:var(--accent3);background:#0d2030;transform:translateX(4px)}
-.cert-icon{font-size:1.3rem;flex-shrink:0}
-.cert-name{font-size:.81rem;font-weight:600;color:#fff;line-height:1.3}
-.cert-year{font-family:'Share Tech Mono',monospace;font-size:.68rem;color:var(--accent3);margin-top:.12rem}
-.cert-id{font-size:.62rem;color:var(--dim);font-family:'Share Tech Mono',monospace}
-#news{background:var(--bg2)}
-.news-controls{display:flex;gap:.4rem;margin-bottom:1.2rem;flex-wrap:wrap}
-.news-btn{padding:.35rem .9rem;background:transparent;border:1px solid var(--border);border-radius:20px;color:var(--dim);font-size:.72rem;font-family:'Share Tech Mono',monospace;cursor:pointer;transition:all .2s;letter-spacing:.07em}
-.news-btn.active,.news-btn:hover{border-color:var(--accent);color:var(--accent);background:#00ffe108}
-.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.1rem}
-.news-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:1.1rem;transition:all .25s;position:relative;overflow:hidden}
-.news-card:hover{border-color:var(--accent2);transform:translateY(-3px);box-shadow:var(--red-glow)}
-.news-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent2),var(--accent3))}
-.news-tag{display:inline-block;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;padding:.12rem .55rem;border-radius:12px;margin-bottom:.55rem;font-family:'Share Tech Mono',monospace}
-.tag-threat{background:#ff3e6c22;color:var(--accent2);border:1px solid #ff3e6c44}
-.tag-vuln{background:#ffd70022;color:var(--accent3);border:1px solid #ffd70044}
-.tag-breach{background:#ff6b0022;color:#ff9944;border:1px solid #ff6b0044}
-.tag-tool{background:#00ffe122;color:var(--accent);border:1px solid #00ffe144}
-.news-title{font-size:.85rem;font-weight:600;color:#fff;line-height:1.4;margin-bottom:.45rem}
-.news-desc{font-size:.76rem;color:var(--dim);line-height:1.6;margin-bottom:.7rem}
-.news-meta{display:flex;justify-content:space-between;align-items:center;font-size:.63rem;color:var(--dim);font-family:'Share Tech Mono',monospace}
-.news-source{color:var(--accent)}
-#news-status{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--dim);margin-bottom:.9rem}
-.live-dot{display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-right:.35rem;animation:blink 1.2s ease-in-out infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
-#dashboard{background:var(--bg)}
-.dash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem;margin-bottom:1.8rem}
-.dash-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:1.1rem;text-align:center}
-.dash-num{font-family:'Orbitron',monospace;font-size:1.9rem;font-weight:900;margin-bottom:.2rem}
-.dash-label{font-size:.67rem;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;font-family:'Share Tech Mono',monospace}
-.dash-up{color:var(--accent2)}.dash-ok{color:var(--accent)}.dash-warn{color:var(--accent3)}
-.world-map-wrap{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1.3rem;margin-bottom:1.3rem}
-.world-map-wrap h3{font-family:'Orbitron',monospace;font-size:.76rem;color:var(--accent);letter-spacing:.13em;margin-bottom:.9rem}
-#attackCanvas{width:100%;height:200px;display:block;border-radius:6px;background:#020810}
-.threat-feed{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1.1rem}
-.threat-feed h3{font-family:'Orbitron',monospace;font-size:.76rem;color:var(--accent);letter-spacing:.13em;margin-bottom:.9rem}
-.feed-item{display:flex;align-items:center;gap:.7rem;padding:.45rem 0;border-bottom:1px solid #ffffff08;font-size:.75rem;font-family:'Share Tech Mono',monospace}
-.feed-item:last-child{border-bottom:none}
-.feed-sev{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.sev-critical{background:var(--accent2);box-shadow:0 0 8px var(--accent2)}
-.sev-high{background:var(--accent3)}.sev-medium{background:var(--accent)}.sev-low{background:var(--dim)}
-.feed-country{color:var(--accent3);min-width:90px}.feed-type{color:var(--text);flex:1}.feed-time{color:var(--dim);font-size:.62rem}
-#tools{background:var(--bg2)}
-.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-.tool-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1.4rem}
-.tool-box h3{font-family:'Orbitron',monospace;font-size:.76rem;color:var(--accent);letter-spacing:.13em;margin-bottom:.9rem}
-.tool-input{width:100%;padding:.55rem .9rem;background:#020810;border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Share Tech Mono',monospace;font-size:.78rem;outline:none;transition:border .2s}
-.tool-input:focus{border-color:var(--accent)}
-.tool-btn{margin-top:.5rem;padding:.45rem 1.1rem;background:var(--accent);color:#000;border:none;border-radius:4px;font-family:'Orbitron',monospace;font-size:.68rem;font-weight:700;cursor:pointer;letter-spacing:.07em;transition:all .2s}
-.tool-btn:hover{background:#fff}
-.tool-output{margin-top:.9rem;background:#020810;border:1px solid #ffffff0a;border-radius:6px;padding:.7rem;font-family:'Share Tech Mono',monospace;font-size:.73rem;color:var(--text);line-height:1.7;min-height:70px;max-height:220px;overflow-y:auto;white-space:pre-wrap;word-break:break-all}
-.tool-output .ok{color:var(--accent)}.tool-output .err{color:var(--accent2)}.tool-output .warn{color:var(--accent3)}
-#contact{background:var(--bg)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
-.contact-info-box,.contact-form{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1.6rem}
-.contact-info-box h3,.contact-form h3{font-family:'Orbitron',monospace;font-size:.8rem;color:var(--accent);letter-spacing:.13em;margin-bottom:1.1rem}
-.c-row{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.9rem}
-.c-icon{width:34px;height:34px;background:#00ffe110;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;margin-top:.1rem}
-.c-text{font-size:.84rem;line-height:1.6}
-.c-text a{color:var(--accent);text-decoration:none}
-.c-text a:hover{text-decoration:underline}
-.c-label{font-size:.62rem;letter-spacing:.13em;color:var(--dim);text-transform:uppercase;font-family:'Share Tech Mono',monospace;margin-bottom:.12rem}
-.form-row{margin-bottom:.9rem}
-.form-row label{display:block;font-size:.7rem;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;margin-bottom:.28rem;font-family:'Share Tech Mono',monospace}
-.form-row input,.form-row textarea{width:100%;padding:.55rem .9rem;background:#020810;border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Share Tech Mono',monospace;font-size:.8rem;outline:none;transition:border .2s;resize:vertical}
-.form-row input:focus,.form-row textarea:focus{border-color:var(--accent)}
-footer{background:var(--bg);border-top:1px solid var(--border);padding:1.8rem;text-align:center;position:relative;z-index:1}
-.footer-name{font-family:'Orbitron',monospace;font-size:.95rem;color:var(--accent);letter-spacing:.2em;margin-bottom:.25rem}
-.footer-links{display:flex;gap:1rem;justify-content:center;margin:.7rem 0;flex-wrap:wrap}
-.footer-links a{color:var(--dim);font-size:.73rem;text-decoration:none;font-family:'Share Tech Mono',monospace;transition:.2s}
-.footer-links a:hover{color:var(--accent)}
-#loader{position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s}
-#loader.hide{opacity:0;pointer-events:none}
-.loader-name{font-family:'Orbitron',monospace;font-size:1.4rem;color:var(--accent);text-shadow:var(--glow);letter-spacing:.3em;margin-bottom:.9rem}
-.loader-bar-track{width:240px;height:3px;background:#ffffff0a;border-radius:2px;overflow:hidden}
-.loader-bar-fill{height:100%;background:var(--accent);border-radius:2px;width:0%;animation:loadBar 1.8s ease-out forwards}
-@keyframes loadBar{to{width:100%}}
-.loader-text{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--dim);margin-top:.7rem;letter-spacing:.1em}
-::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-select.tool-input{cursor:pointer}
+:root{--bg:#061018;--card:rgba(8,16,26,.92);--text:#edf9ff;--muted:#88a8be;--cyan:#00f5ff;--pink:#ff4da6;--line:rgba(0,245,255,.16);--shadow:0 0 0 1px rgba(0,245,255,.08),0 18px 50px rgba(0,0,0,.38);--radius:22px;--max:1280px}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:var(--text);background:radial-gradient(circle at 20% 15%,rgba(0,245,255,.10),transparent 24%),radial-gradient(circle at 88% 5%,rgba(255,77,166,.10),transparent 18%),linear-gradient(180deg,#04101a 0%,var(--bg) 32%,#03070d 100%);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,245,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.82),transparent 96%);z-index:0}
+.scanline{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(0,245,255,.75),transparent);opacity:.45;animation:scan 8s linear infinite;z-index:2;pointer-events:none}
+@keyframes scan{0%{transform:translateY(0)}100%{transform:translateY(100vh)}}
+.wrap{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 20px 80px}
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(3,10,16,.74);border-bottom:1px solid rgba(0,245,255,.10)}
+.topbar-inner{max-width:var(--max);margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)} .brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(0,245,255,.18),rgba(255,77,166,.14));border:1px solid rgba(0,245,255,.22);box-shadow:inset 0 0 18px rgba(0,245,255,.14);color:var(--cyan);font-weight:800}
+.brand h1{margin:0;font-size:1rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)} .brand p{margin:2px 0 0;font-size:.75rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px} .nav a,.pill,.btn,.filter-btn{border:1px solid rgba(0,245,255,.24);background:rgba(8,18,28,.65);color:var(--text);border-radius:999px;padding:10px 15px;font-size:.84rem;text-decoration:none;cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.nav a:hover,.pill:hover,.btn:hover,.filter-btn:hover{transform:translateY(-1px);border-color:rgba(0,245,255,.65);box-shadow:0 0 0 4px rgba(0,245,255,.05)} .nav a.active{background:rgba(0,245,255,.12);border-color:rgba(0,245,255,.75)}
+.hero{padding:84px 0 48px;min-height:calc(100vh - 86px);display:grid;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:20px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,77,166,.45);color:#ff7ebe;letter-spacing:.38em;text-transform:uppercase;font-size:.72rem;background:rgba(255,77,166,.05)}
+.hero h2{margin:0;font-size:clamp(3rem,8vw,6.5rem);line-height:.92;letter-spacing:.04em;text-transform:uppercase} .hero h2 span{color:var(--cyan)} .hero .subtitle{margin:16px 0 14px;max-width:790px;font-size:clamp(1rem,1.8vw,1.14rem);line-height:1.72;color:#c2d7e7}
+.tagline{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0} .stats{margin-top:34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px} .stat{border:1px solid rgba(0,245,255,.14);border-radius:var(--radius);padding:18px 16px;background:linear-gradient(180deg,rgba(10,18,30,.82),rgba(3,8,13,.90));box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:clamp(1.6rem,3vw,2.5rem);line-height:1;color:var(--cyan);letter-spacing:.08em} .stat span{display:block;margin-top:8px;font-size:.78rem;letter-spacing:.18em;color:#98b5cb;text-transform:uppercase}
+.hero-card{border:1px solid rgba(0,245,255,.18);background:linear-gradient(180deg,rgba(6,14,23,.95),rgba(4,10,16,.92));border-radius:28px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.hero-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(0,245,255,.10),transparent 30%),radial-gradient(circle at bottom left,rgba(255,77,166,.09),transparent 28%);pointer-events:none}
+.card-pad{padding:22px;position:relative;z-index:1} .mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} .mini{border-radius:18px;border:1px solid rgba(0,245,255,.15);background:rgba(6,15,24,.86);padding:16px;min-height:130px}
+.mini label{display:block;font-size:.72rem;letter-spacing:.18em;color:#8da5b9;text-transform:uppercase;margin-bottom:10px} .mini strong{display:block;margin-bottom:8px;color:var(--text);font-size:1.02rem} .mini p{margin:0;color:#bfd1df;line-height:1.55;font-size:.92rem}
+.section{padding:30px 0} .section h3{margin:0 0 14px;font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:.04em;text-transform:uppercase} .section .lead{margin:0 0 18px;color:var(--muted);max-width:950px;line-height:1.8}
+.panel{border:1px solid rgba(0,245,255,.14);background:var(--card);box-shadow:var(--shadow);border-radius:28px;padding:22px} .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.timeline{display:grid;gap:16px} .timeline-item{position:relative;padding:18px 18px 18px 20px;border-radius:20px;background:rgba(8,16,26,.95);border:1px solid rgba(0,245,255,.14)} .timeline-item::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:4px;border-radius:999px;background:linear-gradient(180deg,var(--cyan),var(--pink));opacity:.9}
+.timeline-item h4,.cert-card h4,.skill-card h4,.tool-card h4,.edu-card h4{margin:0 0 8px;font-size:1.05rem} .meta{color:#9fb4c4;font-size:.86rem;margin-bottom:10px}
+.bullets{margin:0;padding-left:18px;color:#d7e8f3;line-height:1.65} .bullets li{margin:8px 0} .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .chip{font-size:.78rem;padding:7px 10px;border-radius:999px;background:rgba(0,245,255,.08);border:1px solid rgba(0,245,255,.16);color:#d8f9ff}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px} .btn.primary{background:linear-gradient(135deg,rgba(0,245,255,.22),rgba(35,215,255,.10));border-color:rgba(0,245,255,.45)} .btn.ghost{background:rgba(8,18,28,.55)} .btn.warn{border-color:rgba(255,216,77,.35);background:rgba(255,216,77,.08)}
+.skills-grid,.cert-grid,.tool-grid,.edu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} .skill-card,.cert-card,.tool-card,.edu-card{border-radius:22px;border:1px solid rgba(0,245,255,.14);background:rgba(8,16,26,.96);padding:18px;box-shadow:var(--shadow);min-height:100%}
+.skill-card p,.cert-card p,.tool-card p,.edu-card p{color:#bfd1df;line-height:1.6} .skill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px} .skill-list span{font-size:.78rem;padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(0,245,255,.12);color:#effcff}
+.filter-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 16px;align-items:center} .filter-btn.active{background:rgba(0,245,255,.15);border-color:rgba(0,245,255,.72)} .search{min-width:min(100%,320px);flex:1 1 320px;display:flex;align-items:center;gap:10px;border:1px solid rgba(0,245,255,.22);background:rgba(8,18,28,.64);border-radius:999px;padding:10px 14px} .search input{width:100%;border:0;outline:none;background:transparent;color:var(--text);font-size:.92rem}
+.search input::placeholder{color:#8fb2c7} .cert-card small,.edu-card small,.tool-card small{display:block;color:#9db5c5;margin:6px 0 10px;letter-spacing:.04em} .cert-card .badge{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;padding:6px 10px;border-radius:999px;background:rgba(255,77,166,.10);border:1px solid rgba(255,77,166,.25);color:#ff9ed1} .cert-card .tag{display:inline-block;margin-right:6px;margin-top:4px;font-size:.72rem;padding:6px 9px;border-radius:999px;border:1px solid rgba(0,245,255,.14);color:#d8f9ff;background:rgba(0,245,255,.06)}
+.dashboard{display:grid;grid-template-columns:1.2fr .8fr;gap:18px} .meter{display:grid;gap:12px;margin-top:14px} .meter-row{display:grid;grid-template-columns:160px 1fr 58px;gap:12px;align-items:center} .bar{height:12px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;border:1px solid rgba(0,245,255,.12)} .bar > i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,rgba(0,245,255,.75),rgba(35,215,255,.4));width:0;transition:width 1.2s ease}
+.glance{display:grid;gap:14px} .glance .tile{border-radius:20px;padding:16px;background:linear-gradient(180deg,rgba(9,17,28,.96),rgba(4,10,16,.96));border:1px solid rgba(0,245,255,.14)} .glance .tile strong{display:block;font-size:1.4rem;color:var(--cyan);letter-spacing:.08em} .glance .tile span{font-size:.8rem;color:#99b0c1;text-transform:uppercase;letter-spacing:.16em}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px} .footer{margin-top:30px;padding:24px 0 10px;color:#7f97aa;text-align:center;font-size:.9rem} .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease} .reveal.visible{opacity:1;transform:translateY(0)} .hidden{display:none !important}
+.top-btn{position:fixed;right:18px;bottom:18px;z-index:25;width:48px;height:48px;border-radius:999px;display:grid;place-items:center;background:rgba(0,245,255,.12);color:white;border:1px solid rgba(0,245,255,.36);box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease} .top-btn.show{opacity:1;pointer-events:auto}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;padding:18px;z-index:50} .modal-backdrop.show{display:flex} .modal{width:min(760px,100%);border-radius:26px;background:linear-gradient(180deg,rgba(8,16,26,.98),rgba(4,9,15,.98));border:1px solid rgba(0,245,255,.18);box-shadow:0 30px 90px rgba(0,0,0,.5);padding:20px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px} .modal-close{width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:white;cursor:pointer} .copy-note{margin-top:10px;color:#9cd0df;font-size:.9rem} .hero-stats-note{margin-top:10px;color:#a8c4d8;font-size:.9rem} .section-note{color:#9fb4c4;font-size:.88rem;margin-top:-8px;margin-bottom:18px} .kbd{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(0,245,255,.16);background:rgba(255,255,255,.04);color:#d8f9ff;font-size:.78rem;margin-left:6px}
+@media (max-width:1080px){.hero-grid,.grid-2,.dashboard{grid-template-columns:1fr}.skills-grid,.cert-grid,.tool-grid,.edu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-grid{grid-template-columns:1fr 1fr}} @media (max-width:760px){.topbar-inner{flex-direction:column;align-items:stretch}.nav{justify-content:flex-start;overflow-x:auto;padding-bottom:4px}.hero{min-height:auto;padding-top:40px}.hero h2{font-size:clamp(2.6rem,14vw,4.8rem)}.stats,.skills-grid,.cert-grid,.tool-grid,.edu-grid,.mini-grid{grid-template-columns:1fr}.meter-row{grid-template-columns:1fr;gap:6px}}
 </style>
 </head>
 <body>
+<div class="scanline"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home" aria-label="Go to home"><div class="brand-mark">PK</div><div><h1>PK // CYBERSEC</h1><p>Cybersecurity SME & Operations</p></div></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#certs">Certs</a><a href="#dashboard">Dashboard</a><a href="#tools">Tools</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-<div id="loader">
-  <div class="loader-name">PK_SEC</div>
-  <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
-  <div class="loader-text">INITIALIZING PORTFOLIO...</div>
+<main class="wrap">
+  <section id="home" class="hero reveal">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Subject Matter Expert · Cybersecurity</div>
+        <h2>PAWAN <span>KUMAR</span></h2>
+        <p class="subtitle">Cybersecurity SME with 15+ years of experience across SIEM administration, threat hunting, incident response, EDR, DLP, vulnerability management, red teaming, privacy, and automation. Experience spans Congruex, eClerx, IMSI, and NetConnect, with hands-on work across SentinelOne, ArcSight, Splunk, Netskope, Azure Security, Active Directory, Citrix, Intune, Fortinet, Proofpoint, and PowerShell-driven operations.</p>
+        <div class="tagline"><span class="pill">SIEM</span><span class="pill">EDR</span><span class="pill">Threat Hunting</span><span class="pill">Red Teaming</span><span class="pill">Cloud Security</span><span class="pill">Privacy & Compliance</span></div>
+        <div class="stats"><div class="stat"><strong class="count" data-count="15">0</strong><span>Years Experience</span></div><div class="stat"><strong class="count" data-count="55">0</strong><span>Certifications</span></div><div class="stat"><strong class="count" data-count="500">0</strong><span>Endpoints / Users Supported</span></div><div class="stat"><strong class="count" data-count="40">0</strong><span>% False Positives Reduced</span></div></div>
+        <div class="contact-actions" style="margin-top:22px;"><a class="btn primary" href="#contact">Contact Me</a><button class="btn ghost" data-copy="summary">Copy Summary</button><a class="btn ghost" href="#experience">View Experience</a><button class="btn warn" id="openResume">Resume Snapshot</button></div>
+        <div class="copy-note" id="copyStatus" aria-live="polite"></div><div class="hero-stats-note">Tip: use <span class="kbd">Search certifications</span> and the year filters below to browse the full credential set.</div>
+      </div>
+      <aside class="hero-card reveal">
+        <div class="card-pad">
+          <div class="mini-grid">
+            <article class="mini"><label>Current Focus</label><strong>Enterprise Security Operations</strong><p>SIEM tuning, threat detection, incident triage, vulnerability management, and control enforcement.</p></article>
+            <article class="mini"><label>Specialties</label><strong>Microsoft, SentinelOne, Netskope</strong><p>Security engineering across identity, endpoint, cloud, and data-protection stacks.</p></article>
+            <article class="mini"><label>Core Value</label><strong>Reduce noise, increase signal</strong><p>Automation, playbooks, and process controls that improve response time and operational clarity.</p></article>
+            <article class="mini"><label>Languages</label><strong>English · Hindi</strong><p>Clear stakeholder communication for support, training, and incident coordination.</p></article>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about" class="section reveal">
+    <h3>About</h3>
+    <p class="lead">This portfolio is framed as a hands-on cybersecurity operations profile with deep exposure to SIEM administration, endpoint protection, identity controls, vulnerability management, privacy, and compliance workflows. The numbers and sections on this page reflect the experience and certification details you shared, including 15+ years of professional experience and 55 certifications.</p>
+    <div class="panel grid-2">
+      <div>
+        <div class="toolbar"><button class="btn primary" data-scroll="#experience">Work History</button><button class="btn ghost" data-scroll="#education">Education</button><button class="btn ghost" data-scroll="#skills">Skills</button><button class="btn ghost" data-scroll="#certs">Certifications</button></div>
+        <ul class="bullets">
+          <li>SIEM administration across SentinelOne, ArcSight, Splunk, Azure Security, and ArcticWolf.</li>
+          <li>Threat hunting, alert triage, true-positive / false-positive analysis, and incident coordination.</li>
+          <li>Vulnerability assessment and remediation using Nessus Pro.</li>
+          <li>Internal penetration testing across network, web, mobile, and Active Directory environments.</li>
+          <li>Endpoint, identity, and access controls with Intune, AD, GPO, BitLocker, MFA, and WSUS.</li>
+          <li>Privacy, compliance, and risk work across ISO/IEC 27701, CRPO, GRC, and DLP controls.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="mini-grid">
+          <article class="mini"><label>Team Impact</label><strong>200+ users supported</strong><p>Level 1 and Level 2 support with 90% first-contact resolution.</p></article>
+          <article class="mini"><label>Automation</label><strong>30% less manual work</strong><p>PowerShell scripts for recurring monitoring and admin tasks.</p></article>
+          <article class="mini"><label>Training</label><strong>95% completion</strong><p>Security awareness delivery using KnowBe4.</p></article>
+          <article class="mini"><label>Response</label><strong>99% compliance rate</strong><p>Vulnerability remediation and operational hardening across enterprise systems.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="section reveal">
+    <h3>Experience</h3>
+    <p class="lead">A full career timeline with the roles and impact you shared, arranged from current to earliest work history.</p>
+    <div class="timeline" id="experienceList"></div>
+  </section>
+
+  <section id="education" class="section reveal">
+    <h3>Education</h3>
+    <p class="lead">Academic and diploma history aligned to the education details you shared.</p>
+    <div class="edu-grid" id="educationGrid"></div>
+  </section>
+
+  <section id="skills" class="section reveal">
+    <h3>Skills</h3>
+    <p class="lead">Choose a focus area to refine the displayed capabilities. The filters are instant and do not require any external libraries.</p>
+    <div class="filter-row" id="skillFilters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="security">Security Platforms</button>
+      <button class="filter-btn" data-filter="infra">Infrastructure</button>
+      <button class="filter-btn" data-filter="support">Support & Tools</button>
+      <button class="filter-btn" data-filter="automation">Automation</button>
+      <button class="filter-btn" data-filter="governance">Governance</button>
+    </div>
+    <div class="skills-grid">
+      <article class="skill-card" data-group="security"><h4>Security Platforms</h4><p>Monitoring, tuning, response, and control implementation across enterprise security stacks.</p><div class="skill-list"><span>SentinelOne</span><span>ArcSight</span><span>Splunk</span><span>Azure Security</span><span>ArcticWolf</span><span>Netskope DLP</span><span>Proofpoint</span><span>KCM GRC</span><span>Nessus Pro</span><span>Darktrace</span></div></article>
+      <article class="skill-card" data-group="infra"><h4>Infrastructure & Identity</h4><p>Endpoint and directory-services administration with governance and hardening controls.</p><div class="skill-list"><span>Active Directory</span><span>Group Policy</span><span>Microsoft Intune</span><span>BitLocker</span><span>WSUS</span><span>Citrix</span><span>Hyper-V</span><span>VMware vSphere</span><span>Windows Server</span><span>MFA</span></div></article>
+      <article class="skill-card" data-group="support"><h4>Support & Operations</h4><p>Hands-on service delivery for incident triage, end-user support, and endpoint troubleshooting.</p><div class="skill-list"><span>Dameware</span><span>LogMeIn</span><span>Splashtop</span><span>Screen Connect</span><span>VNC</span><span>Webex</span><span>Lync</span><span>KnowBe4</span><span>SAP</span></div></article>
+      <article class="skill-card" data-group="automation"><h4>Automation & Scripting</h4><p>Operational scripting for repeatable controls, audits, and monitoring tasks.</p><div class="skill-list"><span>PowerShell</span><span>Automation Scripts</span><span>Policy Reporting</span><span>Audit Automation</span><span>Task Reduction</span><span>Playbooks</span></div></article>
+      <article class="skill-card" data-group="security"><h4>Security Workflows</h4><p>Threat hunting, alert remediation, incident response, vulnerability management, and testing.</p><div class="skill-list"><span>Threat Hunting</span><span>Incident Response</span><span>Penetration Testing</span><span>Vulnerability Mgmt</span><span>Risk Assessment</span><span>Red Teaming</span><span>AD Pentesting</span></div></article>
+      <article class="skill-card" data-group="governance"><h4>Governance & Privacy</h4><p>Policy enforcement and control validation across privacy, compliance, and governance layers.</p><div class="skill-list"><span>ISO/IEC 27701</span><span>CRPO</span><span>Compliance</span><span>Vendor Risk</span><span>Privacy Management</span><span>Risk Management</span><span>DLP</span></div></article>
+    </div>
+  </section>
+
+  <section id="certs" class="section reveal">
+    <h3>Certifications</h3>
+    <p class="lead">A searchable certification wall using the 55 credentials you shared. Use the year buttons or search by issuer, title, or credential ID.</p>
+    <div class="filter-row" id="certFilters">
+      <button class="filter-btn active" data-cert="all">All</button>
+      <button class="filter-btn" data-cert="2026">2026</button>
+      <button class="filter-btn" data-cert="2025">2025</button>
+      <button class="filter-btn" data-cert="2024">2024</button>
+      <button class="filter-btn" data-cert="2023">2023</button>
+      <button class="filter-btn" data-cert="2022">2022</button>
+      <button class="filter-btn" data-cert="earlier">Earlier</button>
+      <div class="search" title="Search certifications"><span style="color:#8fb2c7;">⌕</span><input id="certSearch" type="search" placeholder="Search certifications, issuers, IDs, or skills..." aria-label="Search certifications" /></div>
+    </div>
+    <div class="cert-grid" id="certGrid"></div>
+    <div class="copy-note" id="certCount" style="margin-top:14px;"></div>
+  </section>
+
+  <section id="dashboard" class="section reveal">
+    <h3>Dashboard</h3>
+    <p class="lead">A SOC-style snapshot that turns the portfolio into something closer to an operational console.</p>
+    <div class="dashboard">
+      <div class="panel">
+        <h4 style="margin:0 0 8px;">Capability meter</h4>
+        <p class="section-note">Bars animate when this section scrolls into view.</p>
+        <div class="meter" id="meterWrap">
+          <div class="meter-row"><span>SentinelOne / EDR</span><div class="bar"><i data-width="96"></i></div><strong>96%</strong></div>
+          <div class="meter-row"><span>ArcSight / SIEM</span><div class="bar"><i data-width="92"></i></div><strong>92%</strong></div>
+          <div class="meter-row"><span>Netskope / DLP</span><div class="bar"><i data-width="90"></i></div><strong>90%</strong></div>
+          <div class="meter-row"><span>Intune / AD</span><div class="bar"><i data-width="94"></i></div><strong>94%</strong></div>
+          <div class="meter-row"><span>Automation</span><div class="bar"><i data-width="84"></i></div><strong>84%</strong></div>
+          <div class="meter-row"><span>Compliance / Privacy</span><div class="bar"><i data-width="88"></i></div><strong>88%</strong></div>
+        </div>
+      </div>
+      <aside class="glance">
+        <div class="tile"><strong>15+</strong><span>Years Experience</span></div>
+        <div class="tile"><strong>55</strong><span>Certifications</span></div>
+        <div class="tile"><strong>500+</strong><span>Endpoints / Users Managed</span></div>
+        <div class="tile"><strong>99%</strong><span>Compliance Rate</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tools" class="section reveal">
+    <h3>Tools</h3>
+    <p class="lead">These cards make the page feel interactive without relying on external libraries or backend services.</p>
+    <div class="tool-grid">
+      <article class="tool-card"><h4>Security Stack</h4><p>SentinelOne, ArcSight, Azure Security, Splunk, ArcticWolf, Netskope, Proofpoint, Fortinet, Darktrace.</p></article>
+      <article class="tool-card"><h4>Admin Stack</h4><p>Active Directory, Group Policy, Intune, Citrix, Hyper-V, VMware vSphere, Windows Server, WSUS.</p></article>
+      <article class="tool-card"><h4>Support Stack</h4><p>Dameware, LogMeIn, Splashtop, Screen Connect, VNC, Webex, Lync, SAP, Exchange.</p></article>
+      <article class="tool-card"><h4>Risk Stack</h4><p>KCM GRC, compliance review, vendor risk, policy controls, privacy management, ISO 27701.</p></article>
+      <article class="tool-card"><h4>Automation Stack</h4><p>PowerShell scripts, audit jobs, monitoring tasks, and repeatable security workflows.</p></article>
+      <article class="tool-card"><h4>Awareness Stack</h4><p>KnowBe4, phishing prevention, cyber hygiene, and training delivery.</p></article>
+    </div>
+  </section>
+
+  <section id="contact" class="section reveal">
+    <h3>Contact</h3>
+    <p class="lead">The buttons below are functional placeholders. Replace the target values with your real email, LinkedIn, GitHub, resume, and calendly URLs before publishing.</p>
+    <div class="panel">
+      <div class="contact-actions">
+        <button class="btn primary" data-copy="email">Copy Email Placeholder</button>
+        <button class="btn ghost" data-copy="linkedin">Copy LinkedIn Placeholder</button>
+        <button class="btn ghost" data-copy="github">Copy GitHub Placeholder</button>
+        <button class="btn warn" data-scroll="#home">Back to Top</button>
+      </div>
+      <p class="copy-note">Email placeholder: <code>your.email@example.com</code> · LinkedIn placeholder: <code>https://linkedin.com/in/your-profile</code> · GitHub placeholder: <code>https://github.com/your-username</code></p>
+    </div>
+  </section>
+
+  <div class="footer">PK // CyberSec · Cybersecurity SME portfolio · Single-file GitHub Pages build</div>
+</main>
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+<div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h3 id="resumeTitle" style="margin:0;">Resume Snapshot</h3><div class="meta" style="margin-top:6px;">A compact summary for recruiters</div></div>
+      <button class="modal-close" id="closeResume" aria-label="Close modal">✕</button>
+    </div>
+    <p style="margin-top:0; line-height:1.7; color:#d9ebf7;">Cybersecurity SME with hands-on experience in SIEM administration, threat hunting, incident response, endpoint management, vulnerability remediation, internal penetration testing, privacy compliance, and automation. Core platforms include SentinelOne, ArcSight, Azure Security, Splunk, Netskope, Microsoft Intune, Active Directory, Citrix, and KCM GRC.</p>
+    <div class="chips"><span class="chip">15+ Years</span><span class="chip">55 Certifications</span><span class="chip">500+ Users / Endpoints</span><span class="chip">30% Automation Gain</span></div>
+  </div>
 </div>
 
-<div id="cursor"></div>
-<div id="cursor-trail"></div>
-<canvas id="matrixCanvas"></canvas>
-
-<nav id="mainNav">
-  <div class="nav-inner">
-    <div class="nav-logo">PK // CYBERSEC</div>
-    <div class="nav-links">
-      <a href="#hero" class="active" onclick="setActive(this)">Home</a>
-      <a href="#about" onclick="setActive(this)">About</a>
-      <a href="#experience" onclick="setActive(this)">Experience</a>
-      <a href="#skills" onclick="setActive(this)">Skills</a>
-      <a href="#certs" onclick="setActive(this)">Certs</a>
-      <a href="#news" onclick="setActive(this)">Threat News</a>
-      <a href="#dashboard" onclick="setActive(this)">Dashboard</a>
-      <a href="#tools" onclick="setActive(this)">Tools</a>
-      <a href="#contact" onclick="setActive(this)">Contact</a>
-    </div>
-    <div class="nav-clock">
-      <span id="clockTime">--:--:--</span>
-      <span id="clockDate">---</span>
-      <span id="clockDay" style="color:var(--accent);font-size:.68rem"></span>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="scanline"></div>
-  <div class="hero-badge">🛡 SUBJECT MATTER EXPERT · CYBERSECURITY</div>
-  <div class="hero-name">PAWAN <span>KUMAR</span></div>
-  <div class="hero-title">SME CYBERSECURITY · SIEM · EDR · PENTESTING</div>
-  <div class="hero-sub">Specialist in SIEM, EDR, Penetration Testing, Threat Hunting &amp; Cloud Security across Azure, AWS &amp; GCP. Defending systems since 2011.</div>
-  <div class="hero-stats">
-    <div class="h-stat"><div class="h-stat-num" data-count="13">0</div><div class="h-stat-label">Years Experience</div></div>
-    <div class="h-stat"><div class="h-stat-num" data-count="22">0</div><div class="h-stat-label">Certifications</div></div>
-    <div class="h-stat"><div class="h-stat-num" data-count="500">0</div><div class="h-stat-label">+ Threats Handled</div></div>
-    <div class="h-stat"><div class="h-stat-num" data-count="5">0</div><div class="h-stat-label">Cloud Platforms</div></div>
-  </div>
-  <div class="hero-btns">
-    <a href="#contact" class="btn-primary">Hire Me</a>
-    <a href="#experience" class="btn-outline">Experience</a>
-    <a href="mailto:Pawan_rajput@outlook.com" class="btn-outline">📧 Email</a>
-    <a href="https://www.linkedin.com/in/pawan-rajput8219959590/" target="_blank" class="btn-outline">🔗 LinkedIn</a>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-inner">
-    <div class="sec-title">// ABOUT ME</div>
-    <div class="sec-sub">Intelligence Profile · Personal Details</div>
-    <div class="sec-divider"></div>
-    <div class="about-grid">
-      <div>
-        <div class="about-card">
-          <h3>📡 CONTACT INFORMATION</h3>
-          <div class="contact-row"><div class="ico">📧</div><div><a href="mailto:Pawan_rajput@outlook.com">Pawan_rajput@outlook.com</a></div></div>
-          <div class="contact-row"><div class="ico">📞</div><div>+91 8219959590</div></div>
-          <div class="contact-row"><div class="ico">📍</div><div>#174, Ward No 10, Ram Nagar, Hamirpur H.P 177001</div></div>
-          <div class="contact-row"><div class="ico">🔗</div><div><a href="https://www.linkedin.com/in/pawan-rajput8219959590/" target="_blank">LinkedIn Profile</a></div></div>
-          <div class="contact-row"><div class="ico">🛂</div><div>Passport: R1799981 · Indian National</div></div>
-        </div>
-        <div class="about-card">
-          <h3>🌐 LANGUAGES</h3>
-          <div class="lang-bar"><div class="lang-name"><span>English</span><span style="color:var(--accent)">Professional</span></div><div class="lang-track"><div class="lang-fill" style="width:85%"></div></div></div>
-          <div class="lang-bar"><div class="lang-name"><span>Hindi</span><span style="color:var(--accent)">Native</span></div><div class="lang-track"><div class="lang-fill" style="width:100%"></div></div></div>
-        </div>
-      </div>
-      <div>
-        <div class="about-card">
-          <h3>🎯 OBJECTIVE</h3>
-          <p style="font-size:.86rem;line-height:1.8;color:var(--text)">Seeking stimulating, decision-making assignments in Operations entailing Systems Security and Administration viz. Development, Implementation, Installation of <span style="color:var(--accent)">SIEM, EDR Solutions</span> &amp; configuration with an organization of repute preferably in the IT Sector.</p>
-        </div>
-        <div class="about-card">
-          <h3>⚡ CORE SKILLS</h3>
-          <span class="skill-tag">SIEM Tools</span><span class="skill-tag">SentinelOne</span><span class="skill-tag">Pentesting</span><span class="skill-tag">O365 / Azure</span><span class="skill-tag">AWS / GCP</span><span class="skill-tag">Nessus Pro</span><span class="skill-tag">Log Analysis</span><span class="skill-tag">DarkTrace</span><span class="skill-tag">ArcSight</span><span class="skill-tag">Fortinet</span><span class="skill-tag">PowerShell</span><span class="skill-tag">Active Directory</span><span class="skill-tag">MS Intune</span><span class="skill-tag">KCM GRC</span><span class="skill-tag">ArcticWolf</span><span class="skill-tag">Netskope ZTNA</span>
-        </div>
-        <div class="about-card" style="background:#00ffe106">
-          <h3>✅ AVAILABILITY</h3>
-          <p style="font-size:.82rem;color:var(--accent);font-family:'Share Tech Mono',monospace;line-height:1.9">✅ Available for immediate opportunities<br>🌏 Open to international relocation<br>🏢 Preferred: IT / Security sector<br>📋 13+ years combined IT experience</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="section-inner">
-    <div class="sec-title">// EXPERIENCE</div>
-    <div class="sec-sub">Operational History · Field Deployments</div>
-    <div class="sec-divider"></div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-period">🗓 3rd October 2019 – Present</div>
-        <div class="tl-role">SME CYBERSECURITY</div>
-        <div class="tl-company">CONGRUEX ASIA-PACIFIC LLP — MOHALI, INDIA</div>
-        <ul class="tl-bullets">
-          <li>DarkTrace, Netskope ZTNA, DLP policies — breach risk reduction</li>
-          <li>ArcSight — custom queries, filters, rules, active channels, dashboards</li>
-          <li>SIEM (SentinelOne) — policies, alert remediation (True/False positive), exclusions, block policies, threat hunting, network discovery</li>
-          <li>Nessus Pro (Tenable) — network vulnerability scanning and TAT-based remediation with teams</li>
-          <li>Internal Penetration Testing — websites, network devices, Android &amp; iOS apps</li>
-          <li>Real-time threat hunting, monitoring and analysis across ArcticWolf, Azure &amp; SentinelOne</li>
-          <li>RISK ALERTS management — Azure, O365, Server and System alerts with documentation</li>
-          <li>Microsoft Intune — deploy, uninstall, update apps and create policies</li>
-          <li>KCM GRC — Compliance, Policy, Risk &amp; Vendor Risk Management, vendor security scores</li>
-          <li>PowerShell scripting to automate daily security operations tasks</li>
-          <li>Network traffic monitoring via Forti Manager, Fortinet Firewalls, ArcticWolf, SentinelOne</li>
-          <li>Monthly AD audits — OS images, MFA, BitLocker, WSUS, password policies</li>
-          <li>Security awareness training via KnowBe4</li>
-        </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot" style="background:var(--accent2);box-shadow:var(--red-glow)"></div>
-        <div class="tl-period">🗓 22 Oct 2012 – 27 Sep 2019</div>
-        <div class="tl-role">SYSTEM SUPPORT ENGINEER</div>
-        <div class="tl-company">ECLERX SERVICES LTD. — CHANDIGARH, INDIA</div>
-        <ul class="tl-bullets">
-          <li>WDS and MDT Server Configuration</li>
-          <li>User migration from Windows to PCIDSS Secure Environment</li>
-          <li>Managing Symantec 14.2 and WSUS servers</li>
-          <li>Active Directory — user accounts, GPOs, OUs, permissions, account provisioning</li>
-          <li>Operating system patching, CITRIX infrastructure support, L1 issue resolution</li>
-          <li>Daily/Weekly/Monthly reporting; remote support via Dame Ware, VNC, LogMeIn, Webex</li>
-        </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot" style="background:var(--accent3)"></div>
-        <div class="tl-period">🗓 21 Feb 2012 – 14 Jun 2012</div>
-        <div class="tl-role">DESKTOP SUPPORT L2</div>
-        <div class="tl-company">IMSI INDIA PVT LTD — MOHALI (IBM / Indian School of Business)</div>
-        <ul class="tl-bullets">
-          <li>First engineer on site — trained 10 team members for the infra</li>
-          <li>Managed complete IT infrastructure for the IBM project</li>
-        </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot" style="background:var(--dim)"></div>
-        <div class="tl-period">🗓 22 Jun 2011 – 20 Feb 2012</div>
-        <div class="tl-role">DESKTOP SUPPORT ENGINEER</div>
-        <div class="tl-company">NET CONNECT PVT. LTD — PATIALA (HP / PepsiCo Project)</div>
-        <ul class="tl-bullets">
-          <li>Solo management of India's largest production site IT — Switches, Routers, Tap drives, VSAT</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-inner">
-    <div class="sec-title">// SKILLS MATRIX</div>
-    <div class="sec-sub">Proficiency Levels · Security Stack</div>
-    <div class="sec-divider"></div>
-    <div class="skills-grid" id="skillsGrid"></div>
-  </div>
-</section>
-
-<!-- CERTS -->
-<section id="certs">
-  <div class="section-inner">
-    <div class="sec-title">// CERTIFICATIONS</div>
-    <div class="sec-sub">22 Verified Credentials · Continuously Learning</div>
-    <div class="sec-divider"></div>
-    <div class="certs-grid" id="certsGrid"></div>
-  </div>
-</section>
-
-<!-- NEWS -->
-<section id="news">
-  <div class="section-inner">
-    <div class="sec-title">// THREAT INTELLIGENCE FEED</div>
-    <div class="sec-sub">Live Security News · Curated Daily</div>
-    <div class="sec-divider"></div>
-    <div id="news-status"><span class="live-dot"></span>LOADING THREAT INTELLIGENCE...</div>
-    <div class="news-controls">
-      <button class="news-btn active" onclick="filterNews('all',this)">All</button>
-      <button class="news-btn" onclick="filterNews('threat',this)">Threats</button>
-      <button class="news-btn" onclick="filterNews('vuln',this)">Vulnerabilities</button>
-      <button class="news-btn" onclick="filterNews('breach',this)">Breaches</button>
-      <button class="news-btn" onclick="filterNews('tool',this)">Tools</button>
-      <button class="news-btn" onclick="refreshNews()">🔄 Refresh</button>
-    </div>
-    <div class="news-grid" id="newsGrid"></div>
-  </div>
-</section>
-
-<!-- DASHBOARD -->
-<section id="dashboard">
-  <div class="section-inner">
-    <div class="sec-title">// LIVE THREAT DASHBOARD</div>
-    <div class="sec-sub">Real-Time Attack Simulation · Global Threat Map</div>
-    <div class="sec-divider"></div>
-    <div class="dash-grid" id="dashCards"></div>
-    <div class="world-map-wrap">
-      <h3>🌍 GLOBAL ATTACK MAP (SIMULATED LIVE)</h3>
-      <canvas id="attackCanvas"></canvas>
-    </div>
-    <div class="threat-feed">
-      <h3>⚡ LIVE ATTACK FEED</h3>
-      <div id="feedList"></div>
-    </div>
-  </div>
-</section>
-
-<!-- TOOLS -->
-<section id="tools">
-  <div class="section-inner">
-    <div class="sec-title">// SECURITY TOOLS</div>
-    <div class="sec-sub">Interactive Utilities · Hash · Encode · Password</div>
-    <div class="sec-divider"></div>
-    <div class="tools-grid">
-      <div class="tool-box">
-        <h3>🔒 HASH GENERATOR</h3>
-        <input class="tool-input" id="hashInput" type="text" placeholder="Enter text to hash..."/>
-        <select class="tool-input" id="hashAlgo" style="margin-top:.5rem">
-          <option value="SHA-256">SHA-256</option>
-          <option value="SHA-1">SHA-1</option>
-          <option value="SHA-384">SHA-384</option>
-          <option value="SHA-512">SHA-512</option>
-        </select>
-        <button class="tool-btn" onclick="generateHash()">GENERATE HASH</button>
-        <div class="tool-output" id="hashOutput"><span class="ok">// Ready — enter text and click Generate</span></div>
-      </div>
-      <div class="tool-box">
-        <h3>🔐 BASE64 ENCODER / DECODER</h3>
-        <input class="tool-input" id="b64Input" type="text" placeholder="Enter text or base64 string..."/>
-        <div style="display:flex;gap:.5rem;margin-top:.5rem">
-          <button class="tool-btn" onclick="b64Encode()">ENCODE</button>
-          <button class="tool-btn" style="background:var(--accent2);color:#fff" onclick="b64Decode()">DECODE</button>
-        </div>
-        <div class="tool-output" id="b64Output"><span class="ok">// Ready — encode or decode base64</span></div>
-      </div>
-      <div class="tool-box">
-        <h3>🔑 PASSWORD STRENGTH CHECKER</h3>
-        <input class="tool-input" id="pwInput" type="password" placeholder="Enter password to analyse..." oninput="checkPassword()"/>
-        <div class="tool-output" id="pwOutput"><span class="ok">// Type a password above</span></div>
-        <div id="pwMeter" style="height:4px;background:#ffffff0a;border-radius:2px;margin-top:.5rem;overflow:hidden"><div id="pwFill" style="height:100%;width:0%;transition:width .4s,background .4s;border-radius:2px"></div></div>
-      </div>
-      <div class="tool-box">
-        <h3>🎲 SECURE PASSWORD GENERATOR</h3>
-        <select class="tool-input" id="pwLen">
-          <option value="12">12 characters</option>
-          <option value="16" selected>16 characters</option>
-          <option value="20">20 characters</option>
-          <option value="32">32 characters</option>
-        </select>
-        <div style="margin:.55rem 0;font-size:.73rem;color:var(--dim);font-family:'Share Tech Mono',monospace">
-          <label><input type="checkbox" id="inclUpper" checked> Uppercase &nbsp;</label>
-          <label><input type="checkbox" id="inclNum" checked> Numbers &nbsp;</label>
-          <label><input type="checkbox" id="inclSym" checked> Symbols</label>
-        </div>
-        <button class="tool-btn" onclick="generatePassword()">GENERATE PASSWORD</button>
-        <div class="tool-output" id="pwGenOutput"><span class="ok">// Click Generate</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="edu" style="background:var(--bg);min-height:auto;padding:4rem 1.5rem">
-  <div class="section-inner">
-    <div class="sec-title">// EDUCATION</div>
-    <div class="sec-sub">Academic Background</div>
-    <div class="sec-divider"></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem">
-      <div class="about-card" style="margin-bottom:0"><div style="font-size:.63rem;color:var(--accent3);font-family:'Share Tech Mono',monospace;margin-bottom:.3rem">2022</div><div style="font-family:'Orbitron',monospace;font-size:.82rem;color:#fff;margin-bottom:.2rem">PGP Cloud Computing</div><div style="font-size:.76rem;color:var(--dim)">Great Lakes Executive Learning</div></div>
-      <div class="about-card" style="margin-bottom:0"><div style="font-size:.63rem;color:var(--accent3);font-family:'Share Tech Mono',monospace;margin-bottom:.3rem">2010</div><div style="font-family:'Orbitron',monospace;font-size:.82rem;color:#fff;margin-bottom:.2rem">B.A. Graduation</div><div style="font-size:.76rem;color:var(--dim)">H.P. University, Shimla</div></div>
-      <div class="about-card" style="margin-bottom:0"><div style="font-size:.63rem;color:var(--accent3);font-family:'Share Tech Mono',monospace;margin-bottom:.3rem">2007</div><div style="font-family:'Orbitron',monospace;font-size:.82rem;color:#fff;margin-bottom:.2rem">Diploma — HW &amp; Networking</div><div style="font-size:.76rem;color:var(--dim)">Technical Institute, H.P.</div></div>
-      <div class="about-card" style="margin-bottom:0"><div style="font-size:.63rem;color:var(--accent3);font-family:'Share Tech Mono',monospace;margin-bottom:.3rem">2005 / 2003</div><div style="font-family:'Orbitron',monospace;font-size:.82rem;color:#fff;margin-bottom:.2rem">12th &amp; 10th — HPBOSE</div><div style="font-size:.76rem;color:var(--dim)">Himachal Pradesh Board</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-inner">
-    <div class="sec-title">// CONTACT</div>
-    <div class="sec-sub">Open To Opportunities · Get In Touch</div>
-    <div class="sec-divider"></div>
-    <div class="contact-grid">
-      <div class="contact-info-box">
-        <h3>📡 REACH ME</h3>
-        <div class="c-row"><div class="c-icon">📧</div><div class="c-text"><div class="c-label">Email</div><a href="mailto:Pawan_rajput@outlook.com">Pawan_rajput@outlook.com</a></div></div>
-        <div class="c-row"><div class="c-icon">📞</div><div class="c-text"><div class="c-label">Phone</div>+91 8219959590</div></div>
-        <div class="c-row"><div class="c-icon">📍</div><div class="c-text"><div class="c-label">Location</div>Hamirpur, Himachal Pradesh, India — 177001</div></div>
-        <div class="c-row"><div class="c-icon">🔗</div><div class="c-text"><div class="c-label">LinkedIn</div><a href="https://www.linkedin.com/in/pawan-rajput8219959590/" target="_blank">pawan-rajput8219959590</a></div></div>
-        <div class="c-row"><div class="c-icon">🛂</div><div class="c-text"><div class="c-label">Passport</div>R1799981 · Open to Relocation</div></div>
-      </div>
-      <div class="contact-form">
-        <h3>✉️ SEND MESSAGE</h3>
-        <div class="form-row"><label>Name</label><input type="text" id="cName" placeholder="Your full name"/></div>
-        <div class="form-row"><label>Email</label><input type="email" id="cEmail" placeholder="your@email.com"/></div>
-        <div class="form-row"><label>Subject</label><input type="text" id="cSubject" placeholder="Opportunity / Collaboration..."/></div>
-        <div class="form-row"><label>Message</label><textarea id="cMsg" rows="4" placeholder="Your message..."></textarea></div>
-        <button class="tool-btn" onclick="sendMessage()" style="width:100%;padding:.65rem">SEND MESSAGE</button>
-        <div id="formNote" style="font-size:.7rem;margin-top:.5rem;font-family:'Share Tech Mono',monospace"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-name">PAWAN KUMAR</div>
-  <div style="font-size:.7rem;color:var(--dim);margin-bottom:.5rem">SME Cybersecurity · Hamirpur, India</div>
-  <div class="footer-links">
-    <a href="mailto:Pawan_rajput@outlook.com">Email</a>
-    <a href="https://www.linkedin.com/in/pawan-rajput8219959590/" target="_blank">LinkedIn</a>
-    <a href="#hero">↑ Back to Top</a>
-  </div>
-  <div style="font-size:.62rem;color:var(--dim);margin-top:.6rem;font-family:'Share Tech Mono',monospace">© 2025 Pawan Kumar · Built With Security In Mind</div>
-</footer>
-
 <script>
-/* LOADER */
-window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hide'),2000));
+const summaryText = `Cybersecurity SME with hands-on experience in SIEM administration, threat hunting, incident response, endpoint management, vulnerability remediation, internal penetration testing, privacy compliance, and automation. Core platforms include SentinelOne, ArcSight, Azure Security, Splunk, Netskope, Intune, Active Directory, Citrix, and KCM GRC.`;
+const experienceData = [{"company": "Congruex", "role": "Cybersecurity SME I", "period": "Jan 2026 – Present", "location": "Mohali district, India · Remote", "summary": "Leading cybersecurity subject matter expertise across enterprise security operations. Driving offensive security initiatives including Red Team exercises and Active Directory penetration testing while strengthening the security posture using SentinelOne, Darktrace, and Netskope.", "bullets": ["Lead cybersecurity SME ownership for enterprise security operations and escalations.", "Drive offensive security initiatives, including Red Team exercises and AD pentesting.", "Collaborate cross-functionally on SentinelOne, Darktrace, and Netskope improvements."], "chips": ["Red Teaming", "AD Pentesting", "SentinelOne", "Darktrace", "Netskope"]}, {"company": "Congruex", "role": "Subject Matter Expert Cybersecurity", "period": "Mar 2025 – Jan 2026", "location": "Mohali district, India · Remote", "summary": "Served as the go-to cybersecurity authority for threat analysis, vulnerability management, and security tool deployment.", "bullets": ["Owned threat analysis and vulnerability management workflows.", "Built security frameworks and response playbooks aligned to industry standards.", "Supported security tool deployments and operational hardening."], "chips": ["Threat Analysis", "Vulnerability Mgmt", "Playbooks", "Frameworks"]}, {"company": "Congruex", "role": "Specialist Security Administrator", "period": "Oct 2019 – Feb 2025", "location": "Mohali", "summary": "Administered enterprise security infrastructure across SIEM platforms, endpoint protection, and vulnerability management tools.", "bullets": ["Managed SIEM, endpoint protection, and vulnerability management tooling.", "Reduced incident response time by monitoring and responding to security events.", "Maintained compliance across enterprise systems and security controls."], "chips": ["SIEM", "EDR", "Nessus", "Compliance", "Security Ops"]}, {"company": "eClerx", "role": "Senior System Support Engineer", "period": "Oct 2012 – Nov 2019", "location": "Chandigarh, Chandigarh, India", "summary": "Delivered Tier 2/3 support and security operations for enterprise IT environments.", "bullets": ["Worked on DLP for log management, Citrix, and Windows support.", "Supported incident triage, escalation, and root cause analysis for a large enterprise client base.", "Balanced support delivery with operational security responsibilities."], "chips": ["Tier 2/3 Support", "DLP", "Citrix", "Incident Response"]}, {"company": "IMSI (India) Private Limited", "role": "Desktop Engineer L2 / Desktop Support Specialist", "period": "Feb 2012 – Jun 2012", "location": "Indian School of Business, Mohali, India", "summary": "Provided hands-on desktop engineering, user support, and enterprise software troubleshooting.", "bullets": ["Installed, configured, and supported Exchange email clients and Symantec Antivirus.", "Troubleshot printers, Wi-Fi, Blackberry, Macs, iPads, and desktop/laptop hardware.", "Supported SAP installation and other ISB software environments."], "chips": ["Desktop Support", "Exchange", "Hardware", "Networking"]}, {"company": "NetConnect Pvt. Ltd.", "role": "Senior Desktop Engineer", "period": "Jun 2011 – Feb 2012", "location": "Patiala", "summary": "Supported customers, trained fresh recruits, and resolved software and hardware issues across Windows and Linux environments.", "bullets": ["Supported Windows XP, Windows 7, Linux, and Ubuntu installations and troubleshooting.", "Served as first escalation point for customer satisfaction and technical issues.", "Coached team members and delivered regular knowledge-sharing sessions."], "chips": ["Windows", "Linux", "Mentoring", "Escalation"]}];
+const educationData = [{"school": "Great Lakes", "degree": "Post Graduate Program in Cloud Computing (PGP-CC)", "field": "Cloud Computing", "period": "Mar 2022 – Nov 2022", "meta": "Skills: Google Cloud Platform (GCP), industry standards, and cloud operations."}, {"school": "Himachal Pradesh University", "degree": "Bachelor of Arts (BA)", "field": "Arts", "period": "2006 – 2009", "meta": "Grade: B · Activities: Swimming and Boxing."}, {"school": "Jetking Infotrain Pvt. Ltd., Hamirpur", "degree": "Advance Diploma", "field": "Computer Hardware & Networking", "period": "2007 – 2008", "meta": "Grade: A · Activities: Dancing · Skills: Information Technology, Microsoft Products."}];
+const certData = [["CyberExam", "Information Security Manager", "Jul 2026", null, "CE-2026-189642", "2026"], ["CyberExam", "Frontline Cyber Defender", "Jul 2026", null, "CE-2026-703844", "2026"], ["CyberExam", "Cybersecurity Fundamentals", "Jul 2026", null, "CE-2026-137418", "2026"], ["Mastermind", "ISO/IEC 27701:2025 Lead Auditor", "Jun 2026", "Jun 2029", "rlwrcao7yl", "2026"], ["LinkedIn", "AI Security", "Apr 2026", null, "1395FC5C3-1395FA10A-1333BA86B", "2026"], ["Red Team Leaders", "Certified Artificial Intelligence Security & Risk (CAISR)", "Feb 2026", null, "f64036c4aa0c5a80", "2026"], ["EU Cyber Academy", "Certified Cyber Security Officer (CSCSO)", "Jan 2026", null, "695ceecd18c71483dd0c8406", "2026"], ["EU Cyber Academy", "Certified Cyber Risk and Privacy Officer (CRPO)", "Jan 2026", null, "695bac875594af73040eafd6", "2026"], ["Cisco", "Cyber Threat Management", "Dec 2025", null, null, "2025"], ["Hack & Fix", "Certified Phishing Prevention Specialist (CPPS)", "Dec 2025", null, "4713-2270-3315-5266", "2025"], ["Forage", "Tata - Cybersecurity Analyst Job Simulation", "Aug 2025", null, "6fYrzNSoqpssD7ERZ", "2025"], ["arcX", "Threat Intelligence Analyst", "Jul 2025", null, "f3c7a74e9a982a3d0756e27eb7d2ced65834099f", "2025"], ["SentinelOne", "Troubleshooting Offline Windows Agents", "Jun 2025", "Jun 2026", "s1-4uaotz9", "2025"], ["SentinelOne", "Troubleshooting Agent Installation and Upgrade Issues", "Jun 2025", "Jun 2026", "s1-bz8nzgi", "2025"], ["SentinelOne", "CSPM and Compliance", "Jun 2025", "Jun 2026", "s1-6hh434i", "2025"], ["Proofpoint", "2025 Proofpoint Certified Email Authentication Specialist", "May 2025", "May 2027", null, "2025"], ["Certiprof", "Cybersecurity Awareness Learner", "Dec 2024", null, null, "2024"], ["United Latino Students Association", "Cybersecurity Training 11 Nov", "Nov 2024", "Dec 2034", "2128eff0-0ec1-48a0-a9fb-1e850f6bf8f4", "2024"], ["IGNITE TECHNOLOGIES", "Active Directory Penetration Testing", "Sep 2024", null, "IGN1503", "2024"], ["The Taggart Institute", "Responsible Red Teaming", "Jul 2024", null, "cert_k6xnh3h4", "2024"], ["EC-Council", "Ethical Hacking Essentials (EHE)", "Sep 2023", null, "247821", "2023"], ["Udemy", "Ethical Hacking: Post-Exploitation", "Jun 2024", null, "UC-f4d7034f-d688-4f14-a4ec-9533c30e0dd3", "2024"], ["The SecOps Group", "Certified AppSec Practitioner (CAP)", "May 2024", null, "8652843", "2024"], ["Skillsoft", "Certified Secure Software Lifecycle Professional (CSSLP) 2019: Threat Modeling", "Dec 2023", "Jan 2027", "89032969", "2023"], ["Skillsoft", "Wi-Fi Penetration Testing", "Dec 2023", "Dec 2033", "89025950", "2023"], ["Skillsoft", "SecOps Tool Landscape: The Kali Linux Security Platform", "Dec 2023", "Dec 2033", "88701062", "2023"], ["APIsec University", "API Security Fundamentals - Certificate of Completion", "Jun 2023", null, null, "2023"], ["Modern Endpoint Management Community", "BRONZE CERTIFICATE QUIZ ENDPOINT MANAGEMENT", "Apr 2023", "Apr 2025", "BRONZE2023APRIL", "2023"], ["ISC2", "Official CC Course Completion Certificate_Official (ISC)² Certified in Cybersecurity (CC) Self-Paced Training", "Mar 2023", null, null, "2023"], ["OPSWAT", "OPSWAT File Security Associate (OFSA)", "Jan 2023", null, "pnpjjqni5oix", "2023"], ["Microsoft", "Microsoft Certified: Azure Fundamentals", "Jan 2023", null, "I566-6090", "2023"], ["Microsoft", "Microsoft Certified: Security, Compliance, and Identity Fundamentals", "Jan 2023", null, null, "2023"], ["Udemy", "Service Management with ITIL 4", "Nov 2022", null, "UC-71005b45-cd66-4d12-a795-9774dc1c1125", "2022"], ["SentinelOne", "SentinelOne Incident Response Course", "Jan 2022", null, null, "2022"], ["SentinelOne", "SentinelOne Administrator Course", "Aug 2021", null, null, "2021"], ["Fortinet", "NSE 3 Network Security Associate", "Oct 2022", null, "DZRQ9J2ABD", "2022"], ["Fortinet", "NSE 2 Network Security Associate", "Sep 2022", null, "QF9Wg2XYtM", "2022"], ["Fortinet", "NSE 1 Network Security Associate", "Aug 2022", null, "EhoK5Xld3E", "2022"], ["Ministry of Electronics and Information Technology", "ISEA Certified Cyber Hygiene Practitioner", "Sep 2022", null, "CDACHYD/ISEA/CHP/112617", "2022"], ["Micro Focus", "ESM200D-76 - ArcSight ESM 7.6 Administrator and Analyst Digital Learning", "Nov 2022", null, null, "2022"], ["ISC2", "(ISC)² Candidate", "Nov 2022", "Nov 2023", null, "2022"], ["OPSWAT", "OPSWAT Introduction to Critical Infrastructure Protection (ICIP)", "Nov 2022", "Nov 2023", null, "2022"], ["Cisco", "Cybersecurity", "Oct 2022", null, null, "2022"], ["LinkedIn", "IT Security Foundations: Operating System Security", "Mar 2022", null, null, "2022"], ["LinkedIn", "Advanced Kali Linux", "Feb 2022", null, null, "2022"], ["LinkedIn", "CompTIA Security+ (SY0-601) Cert Prep: 10 Governance, Risk, and Compliance", "Feb 2022", null, null, "2022"], ["LinkedIn", "Learning Cyber Incident Response and Digital Forensics", "Feb 2022", null, null, "2022"], ["LinkedIn", "IT Security Foundations: Network Security", "Feb 2022", null, null, "2022"], ["LinkedIn", "Microsoft Azure Security Technologies (AZ-500) Cert Prep: 3 Manage Security Operations (2020)", "Dec 2021", null, null, "2021"], ["LinkedIn", "Security Testing: Vulnerability Management with Nessus", "Mar 2022", null, null, "2022"], ["LinkedIn", "Intro to Service Management with ITIL® 4", "Mar 2022", null, null, "2022"], ["Citrix", "Citrix Certified Associate - Virtualization (CCA - V)", "Jan 2021", "Dec 2022", null, "2021"], ["Microsoft", "Microsoft Certified Professional (MCP)", "Jan 2014", null, null, "earlier"], ["Microsoft", "Exam 409: Server Virtualization with Windows Server Hyper-V and System Center", "Mar 2014", null, null, "earlier"], ["Citrix", "Citrix", "Dec 2016", null, null, "earlier"]];
+const CONTACT = { email: 'your.email@example.com', linkedin: 'https://linkedin.com/in/your-profile', github: 'https://github.com/your-username' };
 
-/* CURSOR */
-const cur=document.getElementById('cursor'),trail=document.getElementById('cursor-trail');
-let mx=0,my=0,tx=0,ty=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
-setInterval(()=>{tx+=(mx-tx)*.15;ty+=(my-ty)*.15;trail.style.left=tx+'px';trail.style.top=ty+'px'},16);
-document.querySelectorAll('a,button').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{cur.style.width='28px';cur.style.height='28px';cur.style.background='#00ffe122'});
-  el.addEventListener('mouseleave',()=>{cur.style.width='16px';cur.style.height='16px';cur.style.background='transparent'});
-});
+function copyText(text,label){const status=document.getElementById('copyStatus');navigator.clipboard.writeText(text).then(()=>{status.textContent=`${label} copied to clipboard.`;setTimeout(()=>status.textContent='',2800);}).catch(()=>{status.textContent=`Could not copy ${label.toLowerCase()}. Your browser may block clipboard access.`;});}
+function scrollToTarget(sel){const target=document.querySelector(sel);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});}
+document.querySelectorAll('[data-scroll]').forEach(btn=>btn.addEventListener('click',()=>scrollToTarget(btn.dataset.scroll)));
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.copy;if(key==='summary')return copyText(summaryText,'Summary');if(CONTACT[key])return copyText(CONTACT[key], key.charAt(0).toUpperCase()+key.slice(1));}));
 
-/* CLOCK */
-function updateClock(){
-  const now=new Date();
-  const days=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
-  const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-  document.getElementById('clockTime').textContent=now.toLocaleTimeString('en-IN',{hour12:false});
-  document.getElementById('clockDate').textContent=now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
-  document.getElementById('clockDay').textContent=days[now.getDay()];
-}
-updateClock();setInterval(updateClock,1000);
+const experienceList=document.getElementById('experienceList');
+experienceList.innerHTML=experienceData.map(item=>`<article class="timeline-item"><h4>${item.role} · ${item.company}</h4><div class="meta">${item.location} · ${item.period}</div><p style="margin:0 0 10px; color:#d8e7f2; line-height:1.65;">${item.summary}</p><ul class="bullets">${item.bullets.map(b=>`<li>${b}</li>`).join('')}</ul><div class="chips">${item.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div></article>`).join('');
 
-/* MATRIX RAIN */
-const mc=document.getElementById('matrixCanvas');
-const mctx=mc.getContext('2d');
-function resizeMx(){mc.width=window.innerWidth;mc.height=window.innerHeight}
-resizeMx();window.addEventListener('resize',resizeMx);
-const mchars='アイウエオカキクケコ0123456789ABCDEF<>{}[]!@#$%';
-let drops=[];
-function initDrops(){drops=Array(Math.floor(mc.width/16)).fill(1)}
-initDrops();window.addEventListener('resize',initDrops);
-setInterval(()=>{
-  mctx.fillStyle='rgba(5,13,20,.05)';mctx.fillRect(0,0,mc.width,mc.height);
-  mctx.fillStyle='#00ffe1';mctx.font='12px Share Tech Mono';
-  drops.forEach((y,i)=>{mctx.fillText(mchars[Math.floor(Math.random()*mchars.length)],i*16,y*16);if(y*16>mc.height&&Math.random()>.975)drops[i]=0;drops[i]++});
-},55);
+const educationGrid=document.getElementById('educationGrid');
+educationGrid.innerHTML=educationData.map(item=>`<article class="edu-card"><div class="badge">Education</div><h4>${item.school}</h4><small>${item.period}</small><p style="margin-bottom:8px;"><strong>${item.degree}</strong></p><p style="margin-top:0;">${item.field}</p><p>${item.meta}</p></article>`).join('');
 
-/* NAV */
-function setActive(el){document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));el.classList.add('active')}
+function certMarkup(cert){const expiry=cert.expires?` · Expires ${cert.expires}`:'';const cid=cert.cid?` · Credential ID ${cert.cid}`:'';const yearTags=[cert.year.toUpperCase(),cert.issuer,cert.expires?'Active':'Issued'];return `<article class="cert-card" data-year="${cert.year}" data-search="${[cert.issuer,cert.title,cert.issued,cert.expires||'',cert.cid||'',cert.year].join(' ').toLowerCase().replace(/"/g,'&quot;')}"><div class="badge">${cert.issuer}</div><h4>${cert.title}</h4><small>Issued ${cert.issued}${expiry}${cid}</small><p>${cert.expires?'Credential remains active through the listed expiry date.':'Credential listed exactly as shared.'}</p><div>${yearTags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></article>`;}
+const certGrid=document.getElementById('certGrid'); certGrid.innerHTML=certData.map(certMarkup).join('');
+const allCertCards=Array.from(document.querySelectorAll('.cert-card')); const certCount=document.getElementById('certCount'); certCount.textContent=`Showing ${allCertCards.length} certifications. Use filters or search to narrow the list.`;
 
-/* COUNT UP */
-document.querySelectorAll('[data-count]').forEach(el=>{
-  const target=+el.dataset.count;let cur=0;const step=Math.ceil(target/40);
-  const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=cur+(target>=100?'+':'');if(cur>=target)clearInterval(t)},40);
-});
+function setActive(groupBtns,activeBtn){groupBtns.forEach(btn=>btn.classList.toggle('active',btn===activeBtn));}
+const skillBtns=document.querySelectorAll('#skillFilters .filter-btn'); const skillCards=document.querySelectorAll('.skill-card');
+skillBtns.forEach(btn=>btn.addEventListener('click',()=>{setActive(skillBtns,btn);const filter=btn.dataset.filter;skillCards.forEach(card=>{const show=filter==='all'||card.dataset.group===filter;card.classList.toggle('hidden',!show);});}));
 
-/* SKILLS */
-const SKILLS=[
-  {icon:'🛡',name:'SIEM / SentinelOne',pct:90,tags:['ArcSight','ArcticWolf','Splunk','Wazuh']},
-  {icon:'🔍',name:'Threat Hunting',pct:88,tags:['Azure','SentinelOne','ArcticWolf']},
-  {icon:'💉',name:'Penetration Testing',pct:82,tags:['Web','Network','Android','iOS']},
-  {icon:'☁',name:'Cloud Security',pct:80,tags:['Azure','AWS','GCP','O365']},
-  {icon:'🧪',name:'Vulnerability Mgmt',pct:88,tags:['Nessus Pro','Tenable','CVSS']},
-  {icon:'🔥',name:'Firewall & Network',pct:80,tags:['Fortinet','FortiManager','NSE 1-3']},
-  {icon:'🪪',name:'Identity & Access Mgmt',pct:85,tags:['Active Directory','MFA','Intune']},
-  {icon:'⚙',name:'GRC / Compliance',pct:78,tags:['KCM GRC','PCIDSS','HIPAA']},
-  {icon:'🤖',name:'Automation (PowerShell)',pct:75,tags:['PowerShell','WSUS','Scripting']},
-  {icon:'🌐',name:'Zero Trust / DLP',pct:78,tags:['Netskope ZTNA','DarkTrace','DLP']},
-  {icon:'📧',name:'Email Security',pct:80,tags:['Proofpoint','KnowBe4','Anti-phish']},
-  {icon:'🖥',name:'Endpoint Management',pct:85,tags:['Intune','Citrix','BitLocker']},
-];
-const sg=document.getElementById('skillsGrid');
-SKILLS.forEach((s,i)=>{
-  const d=document.createElement('div');d.className='skill-card';
-  d.innerHTML=`<div class="sk-icon">${s.icon}</div><div class="sk-name">${s.name}</div><div class="sk-bar-track"><div class="sk-bar-fill" data-pct="${s.pct}" style="width:0%"></div></div><div style="font-size:.62rem;color:var(--dim);margin-bottom:.3rem;font-family:'Share Tech Mono',monospace">${s.pct}% proficiency</div><div class="sk-tags">${s.tags.map(t=>'<span class="sk-mini">'+t+'</span>').join('')}</div>`;
-  sg.appendChild(d);setTimeout(()=>d.querySelector('.sk-bar-fill').style.width=s.pct+'%',300+i*70);
-});
+const certBtns=document.querySelectorAll('#certFilters .filter-btn'); const certSearch=document.getElementById('certSearch');
+function applyCertFilter(){const active=document.querySelector('#certFilters .filter-btn.active'); const cert=active?active.dataset.cert:'all'; const query=certSearch.value.trim().toLowerCase(); let visible=0; allCertCards.forEach(card=>{const year=card.dataset.year; const matchYear=cert==='all'||(cert==='earlier'?parseInt(year,10)<=2021:year===cert); const matchSearch=!query||card.dataset.search.includes(query); const show=matchYear&&matchSearch; card.classList.toggle('hidden',!show); if(show)visible++;}); certCount.textContent=`Showing ${visible} of ${allCertCards.length} certifications.`;}
+certBtns.forEach(btn=>btn.addEventListener('click',()=>{setActive(certBtns,btn);applyCertFilter();})); certSearch.addEventListener('input',applyCertFilter);
 
-/* CERTS */
-const CERTS=[
-  {icon:'☁',name:'CSPM & Compliance',year:'2025',id:'s1-6hh434i'},
-  {icon:'📧',name:'Proofpoint Certified Email Authentication Specialist',year:'2025'},
-  {icon:'🔴',name:'Red Teaming (AD Pentesting)',year:'2024',id:'cert_k6xnh3h4'},
-  {icon:'🛡',name:'Certified AppSec Practitioner',year:'2024',id:'8652843'},
-  {icon:'📁',name:'OPSWAT File Security Associate',year:'2023',id:'pnpjjqni5oix'},
-  {icon:'☁',name:'Microsoft AZ-900 Azure Fundamentals',year:'2023',id:'I566-6090'},
-  {icon:'🔒',name:'Microsoft SC-900 Security Fundamentals',year:'2023',id:'I560-1719'},
-  {icon:'🔍',name:'SOC Analyst — Splunk & ArcSight',year:'2022'},
-  {icon:'🎯',name:'Hunting Threats with ArcSight Recon 1.2',year:'2022'},
-  {icon:'📊',name:'ArcSight Foundations — Micro Focus',year:'2022'},
-  {icon:'🏭',name:'ICIP — OPSWAT Academy',year:'2022',id:'r92j27h4hut4'},
-  {icon:'🌐',name:'NSE 1 — Fortinet Network Security',year:'2022',id:'EhoK5XId3E'},
-  {icon:'🌐',name:'NSE 2 — Fortinet Network Security',year:'2022',id:'QF9Wg2XYtM'},
-  {icon:'🌐',name:'NSE 3 — Fortinet Network Security',year:'2022',id:'DZRQ9J2ABD'},
-  {icon:'🧪',name:'Nessus Professional — Tenable University',year:'2022'},
-  {icon:'⚡',name:'SentinelOne Admin & Incident Response',year:'2021-22'},
-  {icon:'🖥',name:'Citrix Certified XenDesktop 7.6',year:'2016'},
-  {icon:'💻',name:'Hyper-V & Virtualization Certified',year:'2014',id:'SR9764754'},
-  {icon:'🪟',name:'MCP Certified — Microsoft',year:'2013',id:'E747-7755'},
-  {icon:'🐧',name:'RHCE Certified — Red Hat',year:'2009',id:'805009557639856'},
-  {icon:'🔒',name:'CRPO — Ransomware Protection Officer',year:'—'},
-  {icon:'🎣',name:'CPPS — Phishing Prevention Specialist',year:'—'},
-];
-const cg=document.getElementById('certsGrid');
-CERTS.forEach(c=>{
-  const d=document.createElement('div');d.className='cert-card';
-  d.innerHTML=`<div class="cert-icon">${c.icon}</div><div><div class="cert-name">${c.name}</div><div class="cert-year">${c.year}</div>${c.id?'<div class="cert-id">'+c.id+'</div>':''}</div>`;
-  cg.appendChild(d);
-});
+const navLinks=Array.from(document.querySelectorAll('.nav a')); const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const id=entry.target.id;navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===`#${id}`));}})},{threshold:0.35}); sections.forEach(sec=>observer.observe(sec));
+const revealObs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});},{threshold:0.14}); document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+const countEls=document.querySelectorAll('.count'); const countObs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return; const el=entry.target; const end=parseInt(el.dataset.count,10); const suffix=end>=50?'+':''; const duration=1100; const start=performance.now(); function animate(now){const progress=Math.min((now-start)/duration,1); const value=Math.floor(end*progress); el.textContent=value+(progress===1?suffix:''); if(progress<1) requestAnimationFrame(animate);} requestAnimationFrame(animate); countObs.unobserve(el);});},{threshold:0.4}); countEls.forEach(el=>countObs.observe(el));
+const bars=document.querySelectorAll('.bar > i'); const meterObs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return; bars.forEach(bar=>bar.style.width=bar.dataset.width+'%'); meterObs.disconnect();});},{threshold:0.2}); const meterWrap=document.getElementById('meterWrap'); if(meterWrap) meterObs.observe(meterWrap);
 
-/* NEWS */
-const ALL_NEWS=[
-  {tag:'threat',tl:'THREAT',title:'Ransomware Group Exploiting Fortinet VPN Zero-Day in New Campaign',desc:'A new ransomware group is actively exploiting an unpatched vulnerability in FortiGate SSL-VPN devices to gain initial access to enterprise networks worldwide.',src:'BleepingComputer',time:'2h ago'},
-  {tag:'vuln',tl:'CVE',title:'Critical RCE in Microsoft Azure API Management Service Patched',desc:'Microsoft released an emergency patch for a critical remote code execution vulnerability in Azure APIM allowing unauthenticated attackers to execute arbitrary code.',src:'The Hacker News',time:'4h ago'},
-  {tag:'breach',tl:'BREACH',title:'Healthcare Provider Confirms 2.5M Records Exposed in Cloud Misconfiguration',desc:'A major US healthcare provider disclosed a breach affecting 2.5 million patients after an S3 bucket was left publicly accessible for over three months.',src:'SecurityWeek',time:'6h ago'},
-  {tag:'tool',tl:'TOOL',title:'CISA Releases New Open-Source Tool for Active Directory Security Auditing',desc:'The US CISA published ScubaGear v2.0 with enhanced AD auditing and Microsoft 365 configuration assessment capabilities.',src:'CISA.gov',time:'8h ago'},
-  {tag:'threat',tl:'THREAT',title:'APT Group Targets Indian Defense Sector with Spear Phishing Campaign',desc:'State-sponsored actors are conducting targeted spear-phishing attacks against Indian defense contractors using lure documents.',src:'Recorded Future',time:'10h ago'},
-  {tag:'vuln',tl:'CVE',title:'SentinelOne Agent Update Resolves Critical Privilege Escalation Bug',desc:'SentinelOne released an urgent agent update addressing a local privilege escalation vulnerability granting SYSTEM-level access.',src:'SentinelOne Blog',time:'12h ago'},
-  {tag:'breach',tl:'BREACH',title:"Major Bank's Internal Network Exposed via Third-Party Vendor",desc:'A supply chain attack through a third-party IT vendor exposed internal network segments of a major European financial institution for ~48 hours.',src:'KrebsOnSecurity',time:'1d ago'},
-  {tag:'tool',tl:'TOOL',title:'Wazuh 4.9 Released with Enhanced MITRE ATT&CK Coverage',desc:'Wazuh open-source SIEM released version 4.9 featuring improved MITRE ATT&CK integration and expanded cloud log ingestion.',src:'Wazuh Blog',time:'1d ago'},
-  {tag:'threat',tl:'THREAT',title:'DarkTrace Reports 40% Rise in AI-Generated Phishing Emails',desc:"DarkTrace's threat intelligence highlights a surge in highly convincing AI-generated spear phishing emails bypassing traditional email gateways.",src:'DarkTrace',time:'2d ago'},
-  {tag:'vuln',tl:'CVE',title:'Nessus Scanner Update Addresses 3 High-Severity Vulnerabilities',desc:'Tenable patched three high-severity vulnerabilities in Nessus Professional allowing privilege escalation and path traversal.',src:'Tenable',time:'2d ago'},
-  {tag:'tool',tl:'TOOL',title:'New PowerShell Toolkit for Active Directory Threat Hunting Released',desc:'BloodHound Enterprise released an open-source PowerShell module for automated AD threat hunting focused on lateral movement path detection.',src:'GitHub',time:'3d ago'},
-  {tag:'threat',tl:'THREAT',title:'ClickFix Technique Targeting IT Professionals with Fake CAPTCHAs',desc:'A social engineering technique called ClickFix is tricking users into running malicious PowerShell commands disguised as CAPTCHA verification.',src:'Proofpoint',time:'3d ago'},
-];
-let currentFilter='all';
-function renderNews(filter){
-  const grid=document.getElementById('newsGrid');grid.innerHTML='';
-  const data=filter==='all'?ALL_NEWS:ALL_NEWS.filter(n=>n.tag===filter);
-  data.forEach((n,i)=>{
-    const d=document.createElement('div');d.className='news-card';d.style.animationDelay=i*.05+'s';
-    d.innerHTML=`<span class="news-tag tag-${n.tag}">${n.tl}</span><div style="font-weight:600;color:#fff;font-size:.85rem;line-height:1.4;margin-bottom:.4rem">${n.title}</div><div style="font-size:.75rem;color:var(--dim);line-height:1.6;margin-bottom:.7rem">${n.desc}</div><div style="display:flex;justify-content:space-between;font-size:.62rem;font-family:'Share Tech Mono',monospace"><span style="color:var(--accent)">⚡ ${n.src}</span><span style="color:var(--dim)">🕐 ${n.time}</span></div>`;
-    grid.appendChild(d);
-  });
-  document.getElementById('news-status').innerHTML='<span class="live-dot"></span>SHOWING '+data.length+' ARTICLES · UPDATED: '+new Date().toLocaleTimeString();
-}
-function filterNews(f,btn){currentFilter=f;document.querySelectorAll('.news-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderNews(f)}
-function refreshNews(){renderNews(currentFilter)}
-renderNews('all');
-
-/* DASHBOARD CARDS */
-const DASH=[
-  {l:'Active Threats Today',n:'2,841',c:'dash-up'},
-  {l:'CVEs This Week',n:'127',c:'dash-warn'},
-  {l:'Blocked Attacks',n:'18.4K',c:'dash-ok'},
-  {l:'Ransomware Campaigns',n:'43',c:'dash-up'},
-  {l:'Phishing Domains',n:'1,290',c:'dash-up'},
-  {l:'Patch Compliance',n:'94%',c:'dash-ok'},
-];
-const dc=document.getElementById('dashCards');
-DASH.forEach(c=>{const d=document.createElement('div');d.className='dash-card';d.innerHTML=`<div class="dash-num ${c.c}">${c.n}</div><div class="dash-label">${c.l}</div>`;dc.appendChild(d)});
-
-/* ATTACK MAP */
-const ac=document.getElementById('attackCanvas');
-const actx=ac.getContext('2d');
-function resizeAC(){ac.width=ac.offsetWidth;ac.height=200}
-resizeAC();window.addEventListener('resize',resizeAC);
-const CITIES=[{x:.62,y:.28},{x:.77,y:.35},{x:.48,y:.55},{x:.22,y:.35},{x:.46,y:.25},{x:.68,y:.42},{x:.28,y:.58},{x:.62,y:.38},{x:.54,y:.42},{x:.82,y:.33},{x:.84,y:.73},{x:.32,y:.68}];
-const TGTS=[{x:.69,y:.46},{x:.46,y:.25},{x:.25,y:.33},{x:.78,y:.55},{x:.50,y:.27}];
-let atks=[];
-function spawnAtk(){const s=CITIES[Math.floor(Math.random()*CITIES.length)];const t=TGTS[Math.floor(Math.random()*TGTS.length)];atks.push({sx:s.x,sy:s.y,tx:t.x,ty:t.y,p:0,sp:.008+Math.random()*.012,col:Math.random()<.5?'#ff3e6c':'#ffd700'})}
-for(let i=0;i<4;i++)spawnAtk();
-function drawMap(){
-  const w=ac.width,h=ac.height;actx.clearRect(0,0,w,h);
-  actx.strokeStyle='#00ffe108';actx.lineWidth=.5;
-  for(let x=0;x<w;x+=40){actx.beginPath();actx.moveTo(x,0);actx.lineTo(x,h);actx.stroke()}
-  for(let y=0;y<h;y+=30){actx.beginPath();actx.moveTo(0,y);actx.lineTo(w,y);actx.stroke()}
-  CITIES.forEach(c=>{actx.beginPath();actx.arc(c.x*w,c.y*h,3,0,Math.PI*2);actx.fillStyle='#00ffe1';actx.fill()});
-  atks.forEach((a,i)=>{
-    a.p=Math.min(1,a.p+a.sp);
-    const cx=a.sx*w+(a.tx*w-a.sx*w)*a.p;
-    const cy=a.sy*h+(a.ty*h-a.sy*h)*a.p-Math.sin(a.p*Math.PI)*40;
-    actx.beginPath();for(let s=0;s<=20;s++){const t2=a.p*(s/20);const px=a.sx*w+(a.tx*w-a.sx*w)*t2;const py=a.sy*h+(a.ty*h-a.sy*h)*t2-Math.sin(t2*Math.PI)*40;s===0?actx.moveTo(px,py):actx.lineTo(px,py)}
-    actx.strokeStyle=a.col+'55';actx.lineWidth=1;actx.stroke();
-    actx.beginPath();actx.arc(cx,cy,4,0,Math.PI*2);actx.fillStyle=a.col;actx.shadowColor=a.col;actx.shadowBlur=8;actx.fill();actx.shadowBlur=0;
-    if(a.p>=1){atks[i]=null;setTimeout(spawnAtk,Math.random()*2000)}
-  });
-  atks=atks.filter(Boolean);requestAnimationFrame(drawMap);
-}
-drawMap();
-
-/* FEED */
-const FEED=[
-  {sev:'critical',country:'🇰🇵 N.Korea',type:'APT Lateral Movement detected'},
-  {sev:'high',country:'🇷🇺 Russia',type:'Credential Stuffing — O365'},
-  {sev:'medium',country:'🇨🇳 China',type:'Port Scan — 443/8080'},
-  {sev:'critical',country:'🇮🇷 Iran',type:'Phishing Campaign — Finance'},
-  {sev:'high',country:'🇧🇷 Brazil',type:'SQLi Attempt — Web App'},
-  {sev:'medium',country:'🇳🇬 Nigeria',type:'BEC — Wire Transfer Request'},
-  {sev:'low',country:'🇺🇸 USA',type:'Tor Exit Node Traffic Detected'},
-  {sev:'critical',country:'🇷🇴 Romania',type:'RDP Brute Force — 3389'},
-];
-const fl=document.getElementById('feedList');let fi=0;
-function addFeed(){const d=FEED[fi++%FEED.length];const r=document.createElement('div');r.className='feed-item';const t=new Date().toLocaleTimeString('en-IN',{hour12:false});r.innerHTML=`<div class="feed-sev sev-${d.sev}"></div><div class="feed-country">${d.country}</div><div class="feed-type">${d.type}</div><div class="feed-time">${t}</div>`;fl.insertBefore(r,fl.firstChild);if(fl.children.length>10)fl.removeChild(fl.lastChild)}
-for(let i=0;i<6;i++)addFeed();setInterval(addFeed,3500);
-
-/* TOOLS */
-async function generateHash(){
-  const text=document.getElementById('hashInput').value;
-  const algo=document.getElementById('hashAlgo').value;
-  const out=document.getElementById('hashOutput');
-  if(!text){out.innerHTML='<span class="err">// No input provided</span>';return}
-  try{const buf=await crypto.subtle.digest(algo,new TextEncoder().encode(text));const hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');out.innerHTML='<span class="ok">// '+algo+' Hash:</span>\n<span style="color:#ffd700">'+hex+'</span>'}
-  catch(e){out.innerHTML='<span class="err">// Error: '+e.message+'</span>'}
-}
-function b64Encode(){const v=document.getElementById('b64Input').value;const out=document.getElementById('b64Output');if(!v){out.innerHTML='<span class="err">// No input</span>';return}try{out.innerHTML='<span class="ok">// Encoded:</span>\n<span style="color:#ffd700">'+btoa(unescape(encodeURIComponent(v)))+'</span>'}catch(e){out.innerHTML='<span class="err">// Error: '+e.message+'</span>'}}
-function b64Decode(){const v=document.getElementById('b64Input').value;const out=document.getElementById('b64Output');if(!v){out.innerHTML='<span class="err">// No input</span>';return}try{out.innerHTML='<span class="ok">// Decoded:</span>\n<span style="color:#ffd700">'+decodeURIComponent(escape(atob(v)))+'</span>'}catch(e){out.innerHTML='<span class="err">// Error: Invalid base64</span>'}}
-function checkPassword(){
-  const pw=document.getElementById('pwInput').value;
-  const out=document.getElementById('pwOutput');const fill=document.getElementById('pwFill');
-  if(!pw){out.innerHTML='<span class="ok">// Type a password above</span>';fill.style.width='0%';return}
-  let s=0,n=[];
-  if(pw.length>=8)s++;else n.push('❌ Min 8 characters');
-  if(pw.length>=12)s++;else n.push('⚠️ 12+ chars recommended');
-  if(/[A-Z]/.test(pw))s++;else n.push('❌ Add uppercase');
-  if(/[a-z]/.test(pw))s++;else n.push('❌ Add lowercase');
-  if(/[0-9]/.test(pw))s++;else n.push('❌ Add numbers');
-  if(/[^a-zA-Z0-9]/.test(pw))s++;else n.push('❌ Add symbols');
-  const labs=['VERY WEAK','WEAK','FAIR','GOOD','STRONG','VERY STRONG'];
-  const cols=['#ff3e6c','#ff6b00','#ffd700','#00b894','#00ffe1','#00ffe1'];
-  const pcts=[12,28,48,65,82,100];
-  const idx=Math.max(0,s-1);
-  out.innerHTML='<span style="color:'+cols[idx]+'">// Strength: '+labs[idx]+'</span>\n'+n.join('\n');
-  fill.style.width=pcts[idx]+'%';fill.style.background=cols[idx];
-}
-function generatePassword(){
-  const len=+document.getElementById('pwLen').value;
-  const up=document.getElementById('inclUpper').checked;
-  const nm=document.getElementById('inclNum').checked;
-  const sy=document.getElementById('inclSym').checked;
-  let ch='abcdefghijklmnopqrstuvwxyz';
-  if(up)ch+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  if(nm)ch+='0123456789';
-  if(sy)ch+='!@#$%^&*()_+-=[]{}|;:,.?';
-  const arr=new Uint8Array(len);crypto.getRandomValues(arr);
-  const pw=Array.from(arr).map(b=>ch[b%ch.length]).join('');
-  const o=document.getElementById('pwGenOutput');
-  o.innerHTML='<span class="ok">// Generated Password:</span>\n<span style="color:#ffd700;font-size:.88rem;letter-spacing:.06em">'+pw+'</span>\n<span style="color:var(--dim);cursor:pointer">// Click here to copy</span>';
-  o.onclick=()=>{navigator.clipboard.writeText(pw);o.lastChild.textContent='// ✅ Copied!'};
-}
-function sendMessage(){
-  const nm=document.getElementById('cName').value;
-  const em=document.getElementById('cEmail').value;
-  const ms=document.getElementById('cMsg').value;
-  const nt=document.getElementById('formNote');
-  if(!nm||!em||!ms){nt.innerHTML='<span style="color:var(--accent2)">// Please fill all required fields</span>';return}
-  const sb=document.getElementById('cSubject').value||'Portfolio Inquiry';
-  nt.innerHTML='<span style="color:var(--accent)">// ✅ Opening mail client...</span>';
-  window.open('mailto:Pawan_rajput@outlook.com?subject='+encodeURIComponent(sb)+'&body='+encodeURIComponent('From: '+nm+'\nEmail: '+em+'\n\n'+ms));
-}
+const resumeModal=document.getElementById('resumeModal'); document.getElementById('openResume').addEventListener('click',()=>resumeModal.classList.add('show')); document.getElementById('closeResume').addEventListener('click',()=>resumeModal.classList.remove('show')); resumeModal.addEventListener('click',e=>{if(e.target===resumeModal)resumeModal.classList.remove('show');}); document.addEventListener('keydown',e=>{if(e.key==='Escape')resumeModal.classList.remove('show');});
+const topBtn=document.getElementById('topBtn'); window.addEventListener('scroll',()=>{topBtn.classList.toggle('show',window.scrollY>500);}); topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 </script>
 </body>
 </html>
